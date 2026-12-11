@@ -256,9 +256,9 @@ def sweat_drop(cx, cy, s=1.0):
 def zzz(cx, cy, s=1.0, color=(190, 224, 245)):
     """A little 'Z' drawn from three strokes."""
     w, h = 26 * s, 30 * s
-    line(cx - w / 2, cy - h / 2, cx + w / 2, cy - h / 2, 6 * s, color)
-    line(cx + w / 2, cy - h / 2, cx - w / 2, cy + h / 2, 6 * s, color)
-    line(cx - w / 2, cy + h / 2, cx + w / 2, cy + h / 2, 6 * s, color)
+    line(cx - w / 2, cy - h / 2, cx + w / 2, cy - h / 2, 8 * s, color)
+    line(cx + w / 2, cy - h / 2, cx - w / 2, cy + h / 2, 8 * s, color)
+    line(cx - w / 2, cy + h / 2, cx + w / 2, cy + h / 2, 8 * s, color)
 
 
 def shadow(cx, cy, rx, ry, alpha=110):
@@ -361,16 +361,22 @@ def draw_egg():
     shadow(502, 566, 104, 20, 90)
     ellipse(502, 438, 104, 128, shade(EGG, 0.88))
     ellipse(496, 432, 100, 124, EGG)
-    ellipse(462, 372, 34, 52, WHITE, 160)          # shell highlight
-    # green dealer's visor: thin band across the forehead + wide brim
-    ellipse(502, 352, 98, 46, VISOR)
-    ellipse(502, 384, 96, 48, EGG)
-    ellipse(502, 374, 126, 26, shade(VISOR, 0.8))
-    ellipse(502, 368, 126, 24, VISOR)
-    ellipse(502, 364, 70, 13, shade(VISOR, 1.15))  # brim sheen
+    ellipse(470, 330, 16, 20, WHITE, 170)          # shell highlight
+    # open-top dealer's visor: the egg crown pokes out ABOVE a curved
+    # green strap across the forehead, translucent brim jutting forward
+    polygon([(428, 348), (462, 338), (502, 336), (542, 338), (576, 348),
+             (588, 380), (546, 390), (502, 392), (458, 390), (416, 380)],
+            shade(VISOR, 0.82))                    # forehead strap
+    polygon([(428, 348), (462, 338), (502, 336), (542, 338), (576, 348),
+             (580, 362), (502, 352), (424, 362)], VISOR)
+    ellipse(502, 394, 132, 21, shade(VISOR, 0.72))  # brim underside/shadow
+    ellipse(502, 388, 132, 20, (72, 204, 128), 218)  # translucent brim
+    arc(502, 388, 132, 20, 15, 165, 5, (170, 245, 200), 220)  # brim edge
+    line(438, 382, 470, 394, 7, WHITE, 110)         # plastic sheen streaks
+    line(528, 380, 562, 392, 7, WHITE, 90)
     # face: calm dealer eyes glancing at the cheese, small knowing smile
-    eye(462, 448, 17, look_x=-6, look_y=3)
-    eye(542, 448, 17, look_x=-6, look_y=3)
+    eye(462, 450, 19, look_x=-6, look_y=3)
+    eye(542, 450, 19, look_x=-6, look_y=3)
     arc(462, 420, 20, 12, 200, 320, 6, INK)        # brows
     arc(542, 420, 20, 12, 220, 340, 6, INK)
     smile(502, 492, 26)
@@ -535,23 +541,27 @@ def draw_cake():
     for dx in (-62, -6, 52):                                  # cherries
         circle(cx + dx, base - 126, 13, RED)
         circle(cx + dx - 4, base - 130, 4, WHITE, 200)
-    # the missing slice, on a little plate beside it, crumbs and all
-    ellipse(366, 964, 66, 15, (210, 226, 234))
-    polygon([(326, 958), (406, 958), (366, 892)], CREAM)
-    polygon([(326, 958), (406, 958), (366, 924)], PINK)
-    polygon([(340, 940), (392, 940), (366, 908)], (255, 196, 216))
-    circle(366, 888, 11, RED)
-    circle(362, 884, 4, WHITE, 200)
-    for dx, dy in ((-84, 6), (-56, 12), (78, 10)):
-        circle(366 + dx, 964 + dy, 4, shade(CREAM, 0.8))
+    # the missing slice, on a little plate beside it, crumbs and all:
+    # wide and clearly layered so it reads as cake, not a party hat
+    ellipse(366, 966, 82, 16, (210, 226, 234))
+    polygon([(304, 960), (428, 960), (366, 880)], CREAM)
+    polygon([(320, 940), (412, 940), (400, 922), (332, 922)], PINK)
+    polygon([(338, 916), (394, 916), (366, 880)], (255, 196, 216))
+    line(304, 960, 366, 880, 5, shade(PINK, 0.82))
+    line(428, 960, 366, 880, 5, shade(PINK, 0.82))
+    circle(366, 874, 14, RED)
+    circle(361, 869, 5, WHITE, 200)
+    for dx, dy in ((-92, 4), (-64, 12), (88, 8)):
+        circle(366 + dx, 964 + dy, 5, shade(CREAM, 0.8))
     # pretending to sleep
     closed_eye(cx - 52, base - 58, 15)
     closed_eye(cx + 6, base - 58, 15)
     arc(cx - 23, base - 34, 12, 9, 20, 160, 6, INK)           # tiny mouth
     circle(cx - 84, base - 40, 12, PINK, 150)
-    zzz(cx + 8, base - 162, 0.75)
-    zzz(cx + 38, base - 196, 1.0)
-    zzz(cx + 74, base - 236, 1.3)
+    # Zzz drift up-left into the dark wall, clear of the table rim
+    zzz(cx - 62, base - 150, 0.85, (150, 208, 248))
+    zzz(cx - 94, base - 190, 1.15, (150, 208, 248))
+    zzz(cx - 122, base - 236, 1.45, (170, 220, 252))
 
 
 def draw_milk_guard():
